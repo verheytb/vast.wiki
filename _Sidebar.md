@@ -1,7 +1,7 @@
 # Navigation
 * [Home][home]
 * [VAST databases][vastdatabases]
-** [Creating a new database][vastdatabases](#creating-a-new-database)
+    * [Creating a new database][vastdatabases](#creating-a-new-database)
 * [Importing data][importing]
 * [
 
