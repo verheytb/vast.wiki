@@ -1,4 +1,5 @@
 # Navigation
-* [Home][https://github.com/vast/wiki/Home]
-* [Importing data]
-[home]: https://github.com/myproject/wiki/Home
+* [Home][home]
+* [Importing data][importing]
+[home]: https://github.com/vast/wiki/Home
+[importing]: https://github.com/vast/wiki/Importing_Data
