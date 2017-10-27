@@ -1,8 +1,4 @@
-# Documentation Menu
-* [Home][home]
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
-
+# Navigation
+* [Home][https://github.com/vast/wiki/Home]
+* [Importing data]
 [home]: https://github.com/myproject/wiki/Home
-[techdocs]: https://github.com/myproject/wiki/Technical-documentation
-[usermanual]: https://github.com/myproject/wiki/User-manual
