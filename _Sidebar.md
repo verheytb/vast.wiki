@@ -1,10 +1,8 @@
 # Navigation
-* [Home][home]
-* [VAST databases][vastdatabases]
-    * [Creating a new database][vastdatabases#creating-a-new-database)]
-* [Importing data][importing]
-* [
-
-[home]: https://github.com/verheytb/vast/wiki
-[vastdatabases]: https://github.com/verheytb/vast/wiki/VAST_databases
-[importing]: https://github.com/verheytb/vast/wiki/Importing_Data
+* [Home](https://github.com/verheytb/vast/wiki)
+* [VAST dabases](https://github.com/verheytb/vast/wiki/VAST_databases)
+    * [Creating a new database](https://github.com/verheytb/vast/wiki/VAST_databases)
+* [Importing data](https://github.com/verheytb/vast/wiki/Importing_data)
+* [Data processing](https://github.com/verheytb/vast/wiki/Data_processing)
+* [Viewing and exporting data](https://github.com/verheytb/vast/wiki/Viewing_and_exporting_data)
+* 
