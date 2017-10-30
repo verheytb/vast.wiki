@@ -16,8 +16,23 @@
 * [Exporting reports](https://github.com/verheytb/vast/wiki/Exporting_reports)
     * [Selecting and grouping data](https://github.com/verheytb/vast/wiki/Exporting_reports#selecting-and-grouping-data)
     * [Report types](https://github.com/verheytb/vast/wiki/Exporting_reports#report-types)
-* [Simple Reports]
-    * 
-* [Complex Reports]
-    * 
+* [Simple Reports](https://github.com/verheytb/vast/wiki/Simple_reports)
+    * [`snp_frequency`](https://github.com/verheytb/vast/wiki/Simple_reports#snp_frequency)
+    * [](https://github.com/verheytb/vast/wiki/Simple_reports)
+    * [](https://github.com/verheytb/vast/wiki/Simple_reports)
+    * [](https://github.com/verheytb/vast/wiki/Simple_reports)
+    * [](https://github.com/verheytb/vast/wiki/Simple_reports)
+    * [](https://github.com/verheytb/vast/wiki/Simple_reports)
+    * [](https://github.com/verheytb/vast/wiki/Simple_reports)
+    * [](https://github.com/verheytb/vast/wiki/Simple_reports)
+* [Complex Reports](https://github.com/verheytb/vast/wiki/Complex_reports)
+    * [](https://github.com/verheytb/vast/wiki/Complex_reports)
+    * [](https://github.com/verheytb/vast/wiki/Complex_reports)
+    * [](https://github.com/verheytb/vast/wiki/Complex_reports)
+    * [](https://github.com/verheytb/vast/wiki/Complex_reports)
+    * [](https://github.com/verheytb/vast/wiki/Complex_reports)
+    * [](https://github.com/verheytb/vast/wiki/Complex_reports)
+    * [](https://github.com/verheytb/vast/wiki/Complex_reports)
+    * [](https://github.com/verheytb/vast/wiki/Complex_reports)
+    * [](https://github.com/verheytb/vast/wiki/Complex_reports)
 * [Terminology and conventions](https://github.com/verheytb/vast/wiki/Terminology_and_conventions)
