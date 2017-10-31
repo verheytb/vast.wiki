@@ -1,1 +1,1 @@
-*Feedback? Report an issue [here](https://github.com/verheytb/vast/issues).
+*Feedback? Report an issue [here](https://github.com/verheytb/vast/issues).*
