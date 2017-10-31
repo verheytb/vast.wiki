@@ -11,9 +11,10 @@ Before any other commands will work, a new database must be created, or an exist
 
 # Creating a new database
 
+## Example
 To create a new database:
 ```bash
-vast /dir/to/new/database
+vast new /dir/to/new/database
 ```
 This will create a new directory that is automatically loaded as the working database.
 
@@ -29,6 +30,21 @@ optional arguments:
   -f, --force  Force overwriting an existing database with a new one.
 ```
 
-
-
 # Loading an existing database
+
+## Example
+To load an existing database, point to the database directory:
+```bash
+vast load /dir/to/new/database
+```
+
+## Usage
+```
+usage: vast load [-h] dbdir
+
+positional arguments:
+  dbdir
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
