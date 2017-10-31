@@ -1,1 +1,1 @@
-![Diagram of vlsE](https://github.com/verheytb/vast/blob/master/images/alignments.png)
+![Alignment Method](https://github.com/verheytb/vast/blob/master/images/alignments.png)
