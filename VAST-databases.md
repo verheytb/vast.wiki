@@ -5,7 +5,7 @@ my_database\reads.p
 my_database\Reports\
 my_database\Cassette Alignments\
 ```
-The `.p` files are binaries containing the imported references and reads, as well as associated alignment and mapping data. The `Cassette Alignments` directory is populated when the cassettes are aligned, and the `Reports` directory is where reports are output.
+The `.p` files are binaries containing the imported references and reads, as well as associated alignment and mapping data. The `Cassette Alignments` directory is populated when the cassettes are aligned using the [`vast align_cassettes`]() command, and the `Reports` directory is where reports are output.
 
 Before any other commands will work, a new database must be created, or an existing one loaded.
 
