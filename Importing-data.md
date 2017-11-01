@@ -43,7 +43,7 @@ Rather than directly specifying the FASTA/FASTQ files to be imported at the comm
 For details of this experimental samples used in this example, see our [publication](https://doi.org/10.1111/mmi.13873). The sample ontology file we used ([sample_ontology.csv](https://github.com/verheytb/vast/blob/master/sample_files/sample_ontology.csv))
 
 ## Usage
-```bash
+```
 usage: vast add_reads [-h] [-r] [-f] [-m] csv_file
 
 positional arguments:
