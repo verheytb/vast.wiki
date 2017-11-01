@@ -14,6 +14,7 @@ To import this reference and the accompanying cassettes, we would navigate to th
 ```bash
 vast add_reference B31 B31_amplicon.fasta 307 -c B31_cassettes_with_17bpDR.fasta
 ```
+We have specified that the "name" for the purposes of this database is "B31".
 
 ## Usage
 ```
