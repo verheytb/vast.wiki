@@ -38,6 +38,30 @@ optional arguments:
 
 ## Sequence Requirements
 ...
-## Sample Ontology
+## Example
 ...
 [sample_ontology.csv](https://github.com/verheytb/vast/blob/master/sample_files/sample_ontology.csv)
+
+## Usage
+```bash
+usage: vast add_reads [-h] [-r] [-f] [-m] csv_file
+
+positional arguments:
+  csv_file       A csv file with a header row and the following columns: 1.
+                 Sample FASTA/Q filename 2. Reference name 3+. Sample Tags
+                 (eg. Strain, Time Point, Conditions). Note that the reference
+                 name and the cassettes name must refer to sequences already
+                 entered in the database.
+
+optional arguments:
+  -h, --help     show this help message and exit
+  -r, --replace  For reads already in the database, tags will be entirely
+                 replaced to reflect those being imported. Overrides --force
+                 and --merge.
+  -f, --force    Overwrites tags for reads already in the database. Combine
+                 with --merge to retain tags not present in the reads being
+                 imported.
+  -m, --merge    If the reads being imported already exist in the database,
+                 any new tags will be added, but not overwritten unless
+                 --force is also specified.
+```
