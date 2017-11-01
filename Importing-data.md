@@ -1,14 +1,19 @@
 # Adding a reference
 A **reference** is composed of the starting antigen sequence, as well as the sequence of its associated donor alleles (or silent cassettes). A reference must be added before any sequence data is added, and all the references referred to by the sequence data must exist in the database to be added.
 
-The reference is the sequence to which any silent cassette sequences and read data will be mapped. Providing silent cassette sequences is optional, but recommended where they are available. Silent cassette data is essential for distinguishing between templated and non-templated sequence changes.
+The reference is the sequence to which any silent cassette sequences and read data will be mapped. Providing silent cassette sequences is optional, but recommended where they are available. Silent cassette data is essential for distinguishing between templated and non-templated sequence changes. The names of the silent cassettes are taken from the FASTA labels.
 
-When adding a reference, it is also important to provide an offset to the reference sequence. This is the number of bases from the start codon to the beginning of the amplicon. For example, for amplicons that begin precisely at the start codonwith `ATG...` precisely at the start codon, the offset would be 
+When adding a reference, it is also important to provide an offset to the reference sequence. This is the number of bases from the start codon to the beginning of the amplicon. For example, for amplicons that begin precisely at the start codonwith `ATG...`, the offset would be 0. The offset is used for anything requiring translated nucleotide sequence to identify the correct frame, as well as for numbering of the nucleotide positions relative to the start of the gene.
 
 ## Example
 To add the *vls* system of *Borrelia burgdorferi* strain B31 to the database, we will use two FASTA files:
-* [B31_amplicon.fasta](https://github.com/verheytb/vast/blob/master/sample_files/B31_amplicon.fasta) contains the "unswitched" *vlsE* sequence.
-* [B31_cassettes_with_17bpDR.fasta](https://github.com/verheytb/vast/blob/master/sample_files/B31_cassettes_with_17bpDR.fasta)
+* [B31_amplicon.fasta](https://github.com/verheytb/vast/blob/master/sample_files/B31_amplicon_trimmed.fasta) contains the "unswitched" *vlsE* amplicon sequence, and has an offset of 307 (the amplicon starts with the 308th nucleotide, so the offset is the number of nucleotides prior to that one).
+* [B31_cassettes_with_17bpDR.fasta](https://github.com/verheytb/vast/blob/master/sample_files/B31_cassettes_with_17bpDR.fasta) contains one entry for each cassette, numbered according to the convention with "Cassette_2" being proximal to *vlsE* and "Cassette_16" being distal to *vlsE*.
+
+To import this reference and the accompanying cassettes, we would navigate to the folder where they are contained and use the following command:
+```bash
+vast add_reference B31 B31_amplicon.fasta 307 -c B31_cassettes_with_17bpDR.fasta
+```
 
 ## Usage
 ```
