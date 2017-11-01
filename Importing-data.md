@@ -37,7 +37,13 @@ optional arguments:
 # Adding sequence data
 
 ## Creating a sample ontology
-Rather than directly specifying the FASTA/FASTQ files to be imported at the command line, VAST imports a **sample ontology** that identifies the location of the FASTA/FASTQ files and associates **tags** with each sample.
+Rather than directly specifying the FASTA/FASTQ files to be imported at the command line, VAST imports a **sample ontology** that identifies the location of the FASTA/FASTQ files and associates **tags** with each sample. Sample ontologies are in comma-separated values (CSV) format and can be exported from most spreadsheet programs. The first row is reserved for the column headers, and each row represents a sample. The first column 
+
+Filename|Reference|Tag1|Tag2|Tag3|Tag4|...
+---|---|---|---|---|---|---
+/path/to/file1.fasta|Reference_name|Value1|Value2|Value3|Value4|...
+/path/to/file2.fasta|Reference_name|Value1|Value2|Value3|Value4|...
+...|...|...|...|...|...|...
 
 ## Example
 For details of this experimental samples used in this example, see our [publication](https://doi.org/10.1111/mmi.13873). The sample ontology file we used ([sample_ontology.csv](https://github.com/verheytb/vast/blob/master/sample_files/sample_ontology.csv))
