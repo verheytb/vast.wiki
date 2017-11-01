@@ -36,11 +36,11 @@ optional arguments:
 
 # Adding sequence data
 
-## Sequence Requirements
-...
+## Creating a sample ontology
+Rather than directly specifying the FASTA/FASTQ files to be imported at the command line, VAST imports a **sample ontology** that identifies the location of the FASTA/FASTQ files and associates **tags** with each sample.
+
 ## Example
-...
-[sample_ontology.csv](https://github.com/verheytb/vast/blob/master/sample_files/sample_ontology.csv)
+For details of this experimental samples used in this example, see our [publication](https://doi.org/10.1111/mmi.13873). The sample ontology file we used ([sample_ontology.csv](https://github.com/verheytb/vast/blob/master/sample_files/sample_ontology.csv))
 
 ## Usage
 ```bash
