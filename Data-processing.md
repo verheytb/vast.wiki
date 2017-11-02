@@ -2,7 +2,7 @@ VAST employs a novel alignment strategy (see [Verhey et. al., 2017](https://doi.
 
 ![Alignment Method](https://github.com/verheytb/vast/blob/master/images/alignments.png)
 
-In order to align variant sequences in a consistent way, a multiple alignment of the cassettes is computed using `vast align_cassettes`, shown in **B**-**F**. Then, reads are aligned to the reference and cassettes using `vast map`, shown in **G**-**I**.
+This strategy requires that a multiple alignment of the cassettes be computed using `vast align_cassettes`, shown in **B**-**F**. Then, reads are aligned to the reference and cassettes using `vast map`, shown in **G**-**I**.
 
 # Aligning silent cassettes
 ## Example
@@ -22,3 +22,24 @@ optional arguments:
 ## Example
 
 ## Usage
+```bash
+usage: vast map [-h] [-j] [-f] [-c CPUS]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -j, --justify         Do not use all equivalent alignments; instead, use a
+                        single alignment that is the left-justified one. This
+                        eliminates read mapping ambiguity and decreases memory
+                        usage, but introduces a bias into alignments.
+  -f, --force           Remap already mapped reads.
+  -c CPUS, --cpus CPUS  Specify the number of CPUs to use for processing.
+```
+
+# Mapping protein sequences
+## Usage
+```bash
+usage: vast map_proteins [-h]
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
