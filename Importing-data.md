@@ -57,8 +57,10 @@ vast add_reads sample_ontology.csv
 
 ## Importing additional ontologies
 When a database already contains imported reads, using `vast add_reads` can be used to add additional reads to the database. If any of the reads exist in the database already, there are several options for how to handle them:
-- `--replace`: this option replaces the sample tags in the database with those of the provided ontology. This is useful for changing the sequence ontology of reads already in the database.
-- `--merge`: this option adds tags from the 
+- `--replace`: this option replaces the sample tags in the database with those of the provided ontology. This is useful for changing the sequence ontology of reads already in the database. This is the recommended way to reconfigure and expand an existing database of reads.
+- `--merge`: this option adds tags from the new ontology, but does not override the values of tags already in the database.
+- `--force`: this option overrides existing tags with their new values from the new ontology, but does not add new tags to the existing database.
+- `--merge --force`: These two options in combination update existing tags and add ones from the new ontology, but leave unchanged those tags that are absent from the new ontology.
 
 
 ## Usage
