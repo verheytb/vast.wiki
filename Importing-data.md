@@ -39,7 +39,7 @@ optional arguments:
 ## Creating a sample ontology
 Rather than directly specifying the FASTA/FASTQ files to be imported at the command line, VAST imports a **sample ontology** that identifies the location of the FASTA/FASTQ files and associates **tags** with each sample. Sample ontologies are in comma-separated values (CSV) format and can be exported from most spreadsheet programs. The first row is dedicated to column headers, and each row represents a sample. The first column is the path to each FASTA/FASTQ files containing the sequence data. Note that although FASTQ files are currently supported, VAST does not have any supported functions that rely on sequence quality data. The second column is the name of the reference in the VAST database to which the reads are to be mapped. The name is case-sensitive and VAST will produce an error for samples associated with a reference that has not been added to the database.
 
-Columns 3 and beyond are used to define the metadata for each sample being imported. A virtually unlimited number of tags can be used to identify samples, and this is generally useful to distinguish samples based on their strain ID, infection model ID, isolation site, time point, culture conditions, and anything else that distinguishes samples. The names of these tags are to be located in the first row, and the values of these tags for each sample is identified in each sample row.
+Columns 3 and beyond are used to define the metadata for each sample being imported. A virtually unlimited number of tags can be used to identify samples, and this is generally useful to distinguish samples based on their strain ID, infection model ID, isolation site, time point, culture conditions, and anything else that distinguishes samples. The names of these tags are to be located in the first row, and the values of these tags for each sample is identified in each sample row. Note that if two samples have identical tags, they will be indistinguishable upon addition to the database.
 
 Filename|Reference|Tag1|Tag2|Tag3|Tag4|...
 ---|---|---|---|---|---|---
@@ -48,7 +48,15 @@ Filename|Reference|Tag1|Tag2|Tag3|Tag4|...
 ...|...|...|...|...|...|...
 
 ## Example
-For details of this experimental samples used in this example, see our [publication](https://doi.org/10.1111/mmi.13873). The sample ontology file we used ([sample_ontology.csv](https://github.com/verheytb/vast/blob/master/sample_files/sample_ontology.csv)) identifies samples from *Borrelia burgdorferi* 
+For details of this experimental samples used in this example, see our [publication](https://doi.org/10.1111/mmi.13873). The sample ontology file we used ([sample_ontology.csv](https://github.com/verheytb/vast/blob/master/sample_files/sample_ontology.csv)) identifies samples from *Borrelia burgdorferi* from a mouse model of infection with a time course, different strains of *Borrelia burgdorferi*, different mouse strains, and different tissue samples, as well as a variety of controls. Although ideally the tags are designed to distinguish all samples, two samples in this ontology are indistinguishable: `/path/to/reads/B31_W0_Clone2.fasta`	and `/path/to/reads/B31_Phusion.fasta`.
+
+To import the reads, use the following command:
+```bash
+vast add_reads sample_ontology.csv
+```
+
+## Importing additional ontologies
+
 
 ## Usage
 ```
