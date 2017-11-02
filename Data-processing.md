@@ -14,27 +14,29 @@ To align the cassettes for all references in the database without already comput
 ```bash
 vast align_cassettes
 ```
-The `--force` option can also be used to recompute multiple sequence alignments for references that already had them.
+The `--force` option can also be used to recompute multiple sequence alignments for references that already had them. Upon running the commmand, the `/my_database/Cassette Alignments/` folder will be populated with all equivalent multiple sequence alignments. Any of these can be imported manually as the basis alignment, using the `--prealigned` option. Otherwise, ********************************************
 
 ## Usage
 ```
-usage: vast align_cassettes [-h] [-p aln_file] [-f]
+usage: vast align_cassettes [-h] [-p pyc_file] [-f]
 
 optional arguments:
   -h, --help            show this help message and exit
-  -p aln_file, --preset aln_file
-                        A .p file representing previously computed multiple
+  -p pyc_file, --prealigned pyc_file
+                        A .pyc file representing previously computed multiple
                         alignment.
   -f, --force           Force recomputing alignments already in the database.
 ```
+
 # Mapping sequences
-Once the cassette sequences have been aligned for each reference, read data can be mapped to the reference.
+Once the cassette sequences have been aligned for each reference, sequence data can be mapped to the reference. 
+
 ## Example
 Unmapped reads are mapped using the following command:
 ```bash
 vast map
 ```
-Ordinarily, running VAST map only aligns unaligned reads, allowing for the resumption of interrupted mapping programs, or to align new reads after adding more reads to a database. However, the `--force` option can be used to re-map all sequences in the database.
+In addition, the `--force` option can be used to map previously mapped reads in the database.
 
 ## Usage
 ```
