@@ -5,10 +5,19 @@ VAST employs a novel alignment strategy (see [Verhey et. al., 2017](https://doi.
 This strategy requires that a multiple alignment of the cassettes be computed using `vast align_cassettes`, shown in **B**-**F**. Then, reads are aligned to the reference and cassettes using `vast map`, shown in **G**-**I**.
 
 # Aligning silent cassettes
+The algorithm makes a multiple sequence alignment for each reference in the database that has cassette sequences associated with it. Although the command is simple, the multiple alignment is computed in two steps:
+1. Doing a local alignment of each cassette to the reference retaining all equivalent alignments.
+2. Finding the optimal multiple alignment using a simulated annealing algorithm.
+
 ## Example
+To align the cassettes for all references in the database without already computed multiple sequence alignments:
+```bash
+vast align_cassettes
+```
+The `--force` option can also be used to recompute multiple sequence alignments for references that already had them.
 
 ## Usage
-```bash
+```
 usage: vast align_cassettes [-h] [-p aln_file] [-f]
 
 optional arguments:
@@ -19,10 +28,16 @@ optional arguments:
   -f, --force           Force recomputing alignments already in the database.
 ```
 # Mapping sequences
+Once the cassette sequences have been aligned for each reference, read data can be mapped to the reference.
 ## Example
+Unmapped reads are mapped using the following command:
+```bash
+vast map
+```
+Ordinarily, running VAST map only aligns unaligned reads, allowing for the resumption of interrupted mapping programs, or to align new reads after adding more reads to a database. However, the `--force` option can be used to re-map all sequences in the database.
 
 ## Usage
-```bash
+```
 usage: vast map [-h] [-j] [-f] [-c CPUS]
 
 optional arguments:
@@ -35,9 +50,13 @@ optional arguments:
   -c CPUS, --cpus CPUS  Specify the number of CPUs to use for processing.
 ```
 
-# Mapping protein sequences
+# Mapping translated sequences
+
+## Example
+
+
 ## Usage
-```bash
+```
 usage: vast map_proteins [-h]
 
 optional arguments:
