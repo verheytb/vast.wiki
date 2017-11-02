@@ -2,6 +2,11 @@ VAST employs a novel alignment strategy (see [Verhey et. al., 2017](https://doi.
 
 ![Alignment Method](https://github.com/verheytb/vast/blob/master/images/alignments.png)
 
+The silent cassette sequences are first aligned to the reference using the Smith-Waterman algorithm. The following alignment scoring system is used:
+- match = 1
+- mismatch = -1
+- gap open = -2
+- gap extension = -1
 
 # Aligning silent cassettes
 
