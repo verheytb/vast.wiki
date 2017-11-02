@@ -3,7 +3,7 @@ A **reference** is composed of the starting antigen sequence, as well as the seq
 
 The reference is the sequence to which any silent cassette sequences and read data will be mapped. Providing silent cassette sequences is optional, but recommended where they are available. Silent cassette data is essential for distinguishing between templated and non-templated sequence changes. The names of the silent cassettes are taken from the FASTA labels.
 
-When adding a reference, it is also important to provide an offset to the reference sequence. This is the number of bases from the start codon to the beginning of the amplicon. For example, for amplicons that begin precisely at the start codonwith `ATG...`, the offset would be 0. The offset is used for anything requiring translated nucleotide sequence to identify the correct frame, as well as for numbering of the nucleotide positions relative to the start of the gene.
+When adding a reference, it is also required to provide an offset with the reference sequence. This is the number of bases from the start codon to the beginning of the amplicon. For example, for amplicons that begin precisely at the start codonwith `ATG...`, the offset would be 0. The offset is used for anything requiring translated nucleotide sequence to identify the correct frame, as well as for numbering of the nucleotide positions relative to the start of the gene.
 
 ## Example
 To add the *vls* system of *Borrelia burgdorferi* strain B31 to the database, we will use two FASTA files:
@@ -48,7 +48,7 @@ Filename|Reference|Tag1|Tag2|Tag3|Tag4|...
 ...|...|...|...|...|...|...
 
 ## Example
-For details of this experimental samples used in this example, see our [publication](https://doi.org/10.1111/mmi.13873). The sample ontology file we used ([sample_ontology.csv](https://github.com/verheytb/vast/blob/master/sample_files/sample_ontology.csv)) identifies samples from *Borrelia burgdorferi* from a mouse model of infection with a time course, different strains of *Borrelia burgdorferi*, different mouse strains, and different tissue samples, as well as a variety of controls. Although ideally the tags are designed to distinguish all samples, two samples in this ontology are indistinguishable: `/path/to/reads/B31_W0_Clone2.fasta`	and `/path/to/reads/B31_Phusion.fasta`.
+For details of this experimental samples used in this example, see our [publication](https://doi.org/10.1111/mmi.13873). The sample ontology file we used ([sample_ontology.csv](https://github.com/verheytb/vast/blob/master/sample_files/sample_ontology.csv)) identifies samples from *Borrelia burgdorferi* from a mouse model of infection with a time course, different strains of *Borrelia burgdorferi*, different mouse strains, and different tissue samples, as well as a variety of controls. Although ideally the tags are designed to distinguish all samples, two samples in this ontology are indistinguishable: `/path/to/reads/B31_W0_Clone2.fasta`	and `/path/to/reads/B31_Phusion.fasta`, but this is not a problem since they represent virtually identical samples.
 
 To import the reads, use the following command:
 ```bash
@@ -56,6 +56,9 @@ vast add_reads sample_ontology.csv
 ```
 
 ## Importing additional ontologies
+When a database already contains imported reads, using `vast add_reads` can be used to add additional reads to the database. If any of the reads exist in the database already, there are several options for how to handle them:
+- `--replace`: this option replaces the sample tags in the database with those of the provided ontology. This is useful for changing the sequence ontology of reads already in the database.
+- `--merge`: this option adds tags from the 
 
 
 ## Usage
