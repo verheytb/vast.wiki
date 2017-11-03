@@ -2,19 +2,21 @@ VAST employs a novel alignment strategy (see [Verhey et. al., 2017](https://doi.
 
 ![Alignment Method](https://github.com/verheytb/vast/blob/master/images/alignments.png)
 
-This strategy requires that a multiple alignment of the cassettes be computed using `vast align_cassettes`, shown in **B**-**F**. Then, reads are aligned to the reference and cassettes using `vast map`, shown in **G**-**I**.
+This strategy requires that a multiple sequence alignment (MSA) of the cassettes be computed using `vast align_cassettes`, shown in **B**-**F**. Then, reads are aligned to the reference and cassettes using `vast map`, shown in **G**-**I**.
 
 # Aligning silent cassettes
-The algorithm makes a multiple sequence alignment for each reference in the database that has cassette sequences associated with it. Although the command is simple, the multiple alignment is computed in two steps:
+The algorithm makes an MSA for each reference in the database that has cassette sequences associated with it. Although the command is simple, the MSA is computed in two steps:
 1. Doing a local alignment of each cassette to the reference retaining all equivalent alignments.
-2. Finding the optimal multiple alignment using a simulated annealing algorithm.
+2. Finding the optimal MSA using a simulated annealing algorithm.
+
+The MSA serves as a basis for the sequence alignments, and therefore, although there are different equally-scoring MSAs, only one is selected and retained in the database. Upon cassette alignment, the `/my_database/Cassette Alignments/` folder will be populated with many equivalent multiple sequence alignments, in both `.bam` and `.pyc` formats. BAM-format files can be viewed with [IGV](http://software.broadinstitute.org/software/igv/) or any other BAM viewer. By default, VAST chooses one of the best MSAs at random; however, you can use the `--prealigned` option to import a specific `.pyc` file as the basis MSA.
 
 ## Example
 To align the cassettes for all references in the database without already computed multiple sequence alignments:
 ```bash
 vast align_cassettes
 ```
-The `--force` option can also be used to recompute multiple sequence alignments for references that already had them. Upon running the commmand, the `/my_database/Cassette Alignments/` folder will be populated with all equivalent multiple sequence alignments. Any of these can be imported manually as the basis alignment, using the `--prealigned` option. Otherwise, ********************************************
+The `--force` option can also be used to recompute multiple sequence alignments for references that already had them. 
 
 ## Usage
 ```
