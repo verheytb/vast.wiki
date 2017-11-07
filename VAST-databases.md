@@ -3,9 +3,10 @@ In order to work on sequence data using VAST, a database containing reference de
 my_database\references.p
 my_database\reads.p
 my_database\Reports\
+my_database\References\
 my_database\Cassette Alignments\
 ```
-The `.p` files are binaries containing the imported references and reads, as well as associated alignment and mapping data. The `Cassette Alignments` directory is populated when the cassettes are aligned using the [`vast align_cassettes`](https://github.com/verheytb/vast/wiki/Data-processing#aligning-silent-cassettes) command, and the `Reports` directory is where reports are output.
+The `.p` files are binaries containing the imported references and reads, as well as associated alignment and mapping data. The `Cassette Alignments` directory is populated when the cassettes are aligned using the [`vast align_cassettes`](https://github.com/verheytb/vast/wiki/Data-processing#aligning-silent-cassettes) command, and the `Reports` directory is where reports are output. The `References` directory is populated by exporting references using the [`vast export_references`](https://github.com/verheytb/vast/wiki/Viewing-and-exporting-data#exporting-references) command.
 
 Before any other commands will work, a new database must be created, or an existing one loaded.
 
