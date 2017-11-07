@@ -34,8 +34,9 @@ vast report snp_frequency --where week==1,2,3 bclone!=GCB2959,GCB2960
 In this example, read data from weeks 1-3 would be included, and samples from mice infected with GCB2959 and GCB2960 strains would be excluded.
 
 # Report types
+Currently, VAST supplies a number of automated analyses implemented as different types of reports. Simple reports are differentiated from complex reports in that the results of the entire analysis are contained in a single TSV file; complex reports output a separate file (or multiple files) for each data subset.
 
-
+See [Simple reports](https://github.com/verheytb/vast/wiki/Simple-reports) and [Complex reports](https://github.com/verheytb/vast/wiki/Complex-reports) for more information.
 
 # Usage
 ```
