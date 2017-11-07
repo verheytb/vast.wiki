@@ -2,10 +2,22 @@ Simple reports differ from complex reports in that they only output a single fil
 
 Reference|Number of reads in subset|Tag 1|Tag 2|Tag ...|Metric 1|Metric 2|Metric ...
 ---|---|---|---|---|---|---|---
-*value*|*value*|*value*|*value*|*value*|*value*|*value*|*value*
-*value*|*value*|*value*|*value*|*value*|*value*|*value*|*value*
+*value*|*value*|*value*|*value*|...|*value*|*value*|...
+*value*|*value*|*value*|*value*|...|*value*|*value*|...
 ...|...|...|...|...|...|...|...
 
+Each row is a data subset; data is subset according to [`groupby` and `where` statements](https://github.com/verheytb/vast/wiki/Exporting-reports#selecting-and-grouping-data). Any empty subsets are excluded from the spreadsheet. The data subset being referred to by each row is derived from the tags and values, and the metrics being analyzed are shown for each row.
 
 # Example
-For example, running the follow
+For an example from our *Borrelia burgdorferi* B31 study, we can break the dataset into groups based on the mouse strain used for infection, and then get the total number of distinct variants for each subset, as follows:
+```
+vast report distinct_variants --groupby mstrain
+```
+The resulting table is found in `my_database/Reports/yyyy-mm-dd_hh-mm-ss_distinct_variants_groupby_mstrain/report.tsv
+
+Reference|Number of Reads in Subset|mstrain|Distinct Variants|Distinct Variants (Templated Only)
+---|---|---|---|---
+B31|915||41|4
+B31|7299|SCID|3629|3332
+B31|5401|WT|3067|2863
+
