@@ -27,4 +27,6 @@ optional arguments:
   --ontology, -o    Display the ontology for reads in the database.
 ```
 # Exporting references
-
+References in the database can be exported into popular formats. `vast export_references` populates the `my_database\References\` directory with two files for each reference:
+* a FASTA format file containing the sequence of the reference, and its name
+* if cassette sequences were aligned to the reference, a `.bam` file containing the mappings of the cassettes. (Note that pysam must be installed for this file to be output.)
