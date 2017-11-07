@@ -2,6 +2,7 @@ Simple reports differ from complex reports in that they only output a single fil
 
 |Reference|Number of Reads in Subset|Tag1|Tag 2|...|Measurement 1|Measurement 2|...|
 |...|...|...|...|...|...|...|...|
+|...|...|...|...|...|...|...|...|
 
 
 # Example
