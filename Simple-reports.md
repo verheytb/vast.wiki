@@ -1,4 +1,7 @@
-VAST outputs each report in a new directory in `my_database/Reports/` that is named with a timestamp, the name of the report, and any `groupby` or `where` statements used.
+Simple reports differ from complex reports in that they only output a single file, in TSV format. The general arrangement of the TSV file is as follows:
+
+Reference|Number of Reads in Subset|Tag1|Tag 2|...|Measurement 1|Measurement 2|...
+
 
 
 # Example
