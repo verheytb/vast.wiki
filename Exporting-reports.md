@@ -1,6 +1,43 @@
 Analysis of the data in VAST databases is conducted by exporting reports. Reports are available on an ever-expanding set of analyses, and can be applied to the dataset using flexible selecting and grouping functions to compare different subsets of the database. Generally speaking, reports are output as tab-separated values (TSV) files for numerical output or Adobe Portable Document Format (PDF) for graphical output, unless otherwise specified.
 
+# Selecting and grouping data
+By default, analysis is carried out on all the data lumped together, grouped only by the reference, since reads aligned to different references should not be combined.
+
+Reads can be grouped by any of the tags in the ontology. The tags that are available for use can be displayed using the `vast dbstats --ontology` command, and any combination of the tags can be used.
+
+## Example
+In the *Borrelia burgdorferi* B31 experiment we have been using as an example, we could measure the SNP frequency in our data using `snp_frequency` report. In order to compare the SNP frequencies in both SCID and wild-type mice, we could then stratify the reads by the mouse strain (the tag we used was called "mstrain"), as follows:
+
+```bash
+vast report snp_frequency --groupby mstrain
+```
+
 
 # Report types
 
-# Selecting and grouping data
+
+
+# Usage
+```
+usage: vast.py report [-h] [--groupby tag [tag ...]]
+                      [--where tag==val1,val2 | tag!=val1,val2 [tag==val1,val2 | tag!=val1,val2 ...]]
+                      [--custom arg=value [arg=value ...]]
+                      {parentals,snp_positions_cassettes,snp_frequency,aa_op_frequency,snp_frequency_annotated_vr,snp_frequency_vr_ir,variant_frequency,max_variants,snp_positions,unique_variants,aa_positions,two_subset_comparison,distinct_variants}
+
+positional arguments:
+  {parentals,snp_positions_cassettes,snp_frequency,aa_op_frequency,snp_frequency_annotated_vr,snp_frequency_vr_ir,variant_frequency,max_variants,snp_positions,unique_variants,aa_positions,two_subset_comparison,distinct_variants}
+                        Specify the quantity to be measured.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --groupby tag [tag ...]
+                        Group samples by the supplied tag(s). Specify "-g +"
+                        to group by all possible tags (ie. to separate all
+                        samples from each other).
+  --where tag==val1,val2 | tag!=val1,val2 [tag==val1,val2 | tag!=val1,val2 ...]
+                        Select a subset of the data by including or samples
+                        with certain tags.
+  --custom arg=value [arg=value ...]
+                        Specify advanced options for specific reports, where
+                        supported. See documentation for details.
+```
