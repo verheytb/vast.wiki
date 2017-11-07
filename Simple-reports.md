@@ -22,8 +22,16 @@ B31|7299|SCID|3629|3332
 B31|5401|WT|3067|2863
 
 # `parentals`
-# distinct_variants
-# unique_variants
-# snp_frequency
-# snp_frequency_vr_ir
-# snp_frequency_annotated_vr
+The `parentals` report identifies the fraction of each subset that is the parental (or reference) variant. The two columns that are reported are:
+* Parental Reads: The number of reads in the subset that are parental.
+* Parental Reads (Templated Only): The number of reads in the subset that are parental, including those that differ from the reference by non-templated reads *only*. This is a way to filter out sequencing errors.
+
+# `distinct_variants`
+
+# `unique_variants`
+
+# `snp_frequency`
+
+# `snp_frequency_vr_ir`
+
+# `snp_frequency_annotated_vr`
