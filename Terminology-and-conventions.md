@@ -8,7 +8,7 @@ The map distance therefore has several well-defined properties: the map distance
 
 
 ### Mapping
-A mapping is a particular alignment of a sequence to the reference sequence, and can be represented as a list of insertions, deletions, and substitutions required to transform the reference into that sequence.
+A mapping is a particular alignment of a sequence to the reference sequence, and can be represented as a list of insertions, deletions, and substitutions required to transform the reference into that sequence. Therefore, a mapping represents both the alignment and the sequence of the read being mapped. Mappings are only meaningful relative to a reference sequence.
 #### Example
 With a 44 bp reference sequence:
 ```
