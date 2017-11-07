@@ -3,7 +3,7 @@ Analysis of the data in VAST databases is conducted by exporting reports. Report
 # Selecting and grouping data
 By default, analysis is carried out on all the data lumped together, grouped only by the reference, since reads aligned to different references should not be combined.
 
-Reads can be grouped by any of the tags in the ontology. The tags that are available for use can be displayed using the `vast dbstats --ontology` command, and any combination of the tags can be used.
+Reads can be grouped by any of the tags in the ontology using `--groupby` arguments. The tags that are available for use can be displayed using the `vast dbstats --ontology` command, and any combination of the tags can be used. To restrict the analysis to a subset of the database instead of the whole, use `--where` arguments to define the tags and values that you wish to exclude or include.
 
 ## Example
 In the *Borrelia burgdorferi* B31 experiment we have been using as an example, we could measure the SNP frequency in our data using `snp_frequency` report. In order to compare the SNP frequencies in both SCID and wild-type mice, we could then stratify the reads by the mouse strain (the tag we used was called "mstrain"), as follows:
@@ -11,6 +11,23 @@ In the *Borrelia burgdorferi* B31 experiment we have been using as an example, w
 ```bash
 vast report snp_frequency --groupby mstrain
 ```
+This would lead to the reads being grouped by the reference to which they were aligned, as well as by the mouse strain they were associated with. Data can also be grouped by multiple tags by listing them after `--groupby` separated by spaces:
+```bash
+vast report snp_frequency --groupby mstrain bclone week
+```
+With or without grouping, the data to be included can be defined using `--where` arguments. For example, to carry out the above analysis using only those reads that were amplified with the Phusion polymerase, we could use the following:
+```bash
+vast report snp_frequency --groupby mstrain bclone week --where amplification==phusion
+```
+Or, to exclude reads that were from SCID mice, we could use:
+```bash
+vast report snp_frequency --groupby mstrain bclone week --where mstrain!=SCID
+```
+Just like `groupby` statements, multiple `where` statements can be used when separated by spaces:
+```bash
+vast report snp_frequency --groupby mstrain bclone week --where amplification==phusion mstrain!=SCID
+```
+
 
 
 # Report types
