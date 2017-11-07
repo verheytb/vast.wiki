@@ -23,9 +23,16 @@ Substitution|9|G
 Substitution|10|C
 Deletion|27|9
 
-This would lead to the following edits:
+This would lead to the following edits (shown at the *):
 ```
-0         10        20        30        40
+0            10        20        30        40
 |123---456789|123456789|123456789|123456789|1234
-ACTG**ACC**CCAC**GGC**TTTTGCGAATCAGTTTAACCTAGGTTCAACCTTT
+ACTGACCCCACGGCTTTTGCGAATCAGTTT---------TCAACCTTT
+    ***    ***                *********
+```
+By applying all of the operations, we can reconstruct the read sequence from its mapping:
+```
+0         10        20        30       
+|123456789|123456789|123456789|12345678
+ACTGACCCCACGGCTTTTGCGAATCAGTTTTCAACCTTT
 ```
