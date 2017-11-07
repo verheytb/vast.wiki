@@ -13,7 +13,7 @@ For an example from our *Borrelia burgdorferi* B31 study, we can break the datas
 ```
 vast report distinct_variants --groupby mstrain
 ```
-The resulting table is found in `my_database/Reports/yyyy-mm-dd_hh-mm-ss_distinct_variants_groupby_mstrain/report.tsv
+The resulting table is found in `my_database/Reports/yyyy-mm-dd_hh-mm-ss_distinct_variants_groupby_mstrain/report.tsv`:
 
 Reference|Number of Reads in Subset|mstrain|Distinct Variants|Distinct Variants (Templated Only)
 ---|---|---|---|---
