@@ -1,5 +1,7 @@
 Analysis of the data in VAST databases is conducted by exporting reports. Reports are available on an ever-expanding set of analyses, and can be applied to the dataset using flexible selecting and grouping functions to compare different subsets of the database. Generally speaking, reports are output as tab-separated values (TSV) files for numerical output or Adobe Portable Document Format (PDF) for graphical output, unless otherwise specified.
 
+VAST outputs each report in a new directory in `my_database/Reports/` that is named with a timestamp, the name of the report, and any groupby or where statements used. Inside each directory is a file called `info` that contains the date of the analysis and the parameters used.
+
 # Selecting and grouping data
 By default, analysis is carried out on all the data lumped together, grouped only by the reference, since reads aligned to different references should not be combined.
 
