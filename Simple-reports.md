@@ -21,3 +21,9 @@ B31|915||41|4
 B31|7299|SCID|3629|3332
 B31|5401|WT|3067|2863
 
+# parentals
+# distinct_variants
+# unique_variants
+# snp_frequency
+# snp_frequency_vr_ir
+# snp_frequency_annotated_vr
