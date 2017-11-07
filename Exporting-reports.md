@@ -8,27 +8,30 @@ Reads can be grouped by any of the tags in the ontology using `--groupby` argume
 ## Example
 In the *Borrelia burgdorferi* B31 experiment we have been using as an example, we could measure the SNP frequency in our data using `snp_frequency` report. In order to compare the SNP frequencies in both SCID and wild-type mice, we could then stratify the reads by the mouse strain (the tag we used was called "mstrain"), as follows:
 
-```bash
+```
 vast report snp_frequency --groupby mstrain
 ```
 This would lead to the reads being grouped by the reference to which they were aligned, as well as by the mouse strain they were associated with. Data can also be grouped by multiple tags by listing them after `--groupby` separated by spaces:
-```bash
+```
 vast report snp_frequency --groupby mstrain bclone week
 ```
 With or without grouping, the data to be included can be defined using `--where` arguments. For example, to carry out the above analysis using only those reads that were amplified with the Phusion polymerase, we could use the following:
-```bash
+```
 vast report snp_frequency --groupby mstrain bclone week --where amplification==phusion
 ```
 Or, to exclude reads that were from SCID mice, we could use:
-```bash
+```
 vast report snp_frequency --groupby mstrain bclone week --where mstrain!=SCID
 ```
 Just like `groupby` statements, multiple `where` statements can be used when separated by spaces:
-```bash
+```
 vast report snp_frequency --groupby mstrain bclone week --where amplification==phusion mstrain!=SCID
 ```
-
-
+The use of multiple where statements leads to analysis of only those reads that satisfy *all* conditions. However, several possible values can be specified for a tag such that any of them result in inclusion or exclusion. For example:
+```
+vast report snp_frequency --where week==1,2,3 bclone!=GCB2959,GCB2960
+```
+In this example, read data from weeks 1-3 would be included, and samples from mice infected with GCB2959 and GCB2960 strains would be excluded.
 
 # Report types
 
