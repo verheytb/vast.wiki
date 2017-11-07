@@ -57,9 +57,11 @@ optional arguments:
 ```
 
 # Mapping translated sequences
-
+In addition to mapping the DNA sequences, translated reads can also be mapped to the translated reference sequence for analysis of variation at the protein level. This is required prior to the output of some reports.
 ## Example
-
+```bash
+vast map_proteins
+```
 
 ## Usage
 ```
