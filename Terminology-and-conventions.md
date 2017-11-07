@@ -6,3 +6,26 @@ The map distance is a number representing the distance between any two [mappings
 
 ### Mapping
 A mapping is a particular alignment of a sequence to the reference sequence, and can be represented as a list of insertions, deletions, and substitutions required to transform the reference into that sequence.
+#### Example
+With a 44 bp reference sequence:
+```
+0         10        20        30        40
+|123456789|123456789|123456789|123456789|1234
+ACTGCCACTCTTTTTGCGAATCAGTTTAACCTAGGTTCAACCTTT
+```
+A mapping to the reference could be as follows:
+
+operation|position|information
+---|---|---
+Insertion|3|ACC
+Substitution|8|G
+Substitution|9|G
+Substitution|10|C
+Deletion|27|9
+
+This would lead to the following edits:
+```
+0         10        20        30        40
+|123---456789|123456789|123456789|123456789|1234
+ACTG**ACC**CCAC**GGC**TTTTGCGAATCAGTTTAACCTAGGTTCAACCTTT
+```
