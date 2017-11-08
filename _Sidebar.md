@@ -27,7 +27,7 @@
 * [Complex Reports](https://github.com/verheytb/vast/wiki/Complex-reports)
     * [`snp_positions`](https://github.com/verheytb/vast/wiki/Complex-reports#snp_positions)
     * [`snp_positions_cassettes`](https://github.com/verheytb/vast/wiki/Complex-reports#snp_positions_cassettes)
-    * [`a_vs_b`](https://github.com/verheytb/vast/wiki/Complex-reports#two_subset_comparison)
+    * [`two_subset_comparison`](https://github.com/verheytb/vast/wiki/Complex-reports#two_subset_comparison)
     * [`variant_frequency`](https://github.com/verheytb/vast/wiki/Complex-reports#variant_frequency)
     * [`max_variants`](https://github.com/verheytb/vast/wiki/Complex-reports#max_variants)
     * [`aa_positions`](https://github.com/verheytb/vast/wiki/Complex-reports#aa_positions)
