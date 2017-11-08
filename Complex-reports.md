@@ -30,21 +30,39 @@ vast report two_subset_comparison --where mstrain==SCID,WT --groupby mstrain
 ```
 The `where` statement ensures that all samples with only those two "mstrain" values, and the `groupby` statement separates the two for comparison.
 
-## Graphical Data (PDF)
+## Graphical Data (PDF file)
 ### Page 1: Frequency of Templated SNPs in two samples
 The frequencies reported are the number of inserted, deleted, and substituted bases per base over the length of the vlsE amplicon.
 
 # `variant_frequency`
+This analysis looks at the frequency of each variant and whether they are shared among different samples/subsets or not.  Each variant represents a unique combination of templated SNPs. For the purposes of this analysis, variants are differentiated only by *templated* SNPs, so that sequence errors do not needlessly complicate the analysis.
 
-
-## Variant Frequency tabular data
+## Variant Frequency tabular data (TSV file)
 This report outputs a file ending in `.frequency.tsv`, which outputs a row for each variant (that is, each different full-length sequence), and what the frequency of that variant is in each of the data subsets (columns), as a fraction of the reads in that column.
 
-## Re-emergent variants and hotspots of recombination
-A file with a 
+## Re-emergent variants and hotspots of recombination (PDF file)
+In files ending in `.reemergence_hotspots.pdf`, VAST shows the positional SNP frequencies from variants that are present in more than one subset. Templated SNP frequencies are shown (top, blue) for these "re-emergent" or shared variants, and compared to SNP frequencies in the silent cassettes (bottom, red).
 
+## Common Variants tabular data (TSV file)
+In the `.commonvariants.tsv` files, each subset is found in both the x- and y-axes, and the number of variants that are shared between the two subsets are shown at the intersection. The number reported is the number of shared variants divided by the combined number of variants (the [intersection divided by the union).
+
+## Unique Variants tabular data (TSV file)
+In the `.uniquevariants.tsv` files, each subset is found in both the x- and y-axes, and in each cell the number of variants that are shared between the two subsets on each axis are shown. The number reported is the number of variants *not shared* between the two, divided by the combined number of variants (the symmetric difference divided by the union).
+
+## Shared and Common Variants Graphical data (PDF file)
+The data from the Unique and Common variants tables is shown graphically in a file ending in `.common_unique_variants.pdf`. 
+### Page 1: Common Variants
+This analysis shows a heatmap of the fraction of variants that are shared (the intersection divided by the union) between all combinations of the data subsets.
+### Page 2: Unique Variants
+This analysis shows a heatmap of the fraction of variants that are not shared (the symmetric difference divided by the union) between all combinations of the data subsets.
+
+## Venn diagrams and higher level set comparison (TSV files)
+VAST can output set comparisons in the form of Venn diagrams with arbitrary dimensionality. By default, VAST only computes up to 4-way Venns, but this can be increased using the `--custom max_venn=X` (where X is the maximum number of sets to compare).
+
+VAST outputs files ending in `.vennX-shared.tsv` where X is the number of sets being compared.
 
 # `max_variants`
+The `max_variants` reports an estimated number of possible variants at both the nucleotide and protein level, based on the reference sequences and their associated cassettes. 
 
 # `aa_positions`
 
