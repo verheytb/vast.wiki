@@ -5,6 +5,7 @@
     * [Loading an existing database](https://github.com/verheytb/vast/wiki/VAST-databases#loading-an-existing-database)
 * [Importing data](https://github.com/verheytb/vast/wiki/Importing-data)
     * [Adding a reference](https://github.com/verheytb/vast/wiki/Importing-data#adding-a-reference)
+    * [Annotating references with variable regions](https://github.com/verheytb/vast/wiki/Importing-data#annotating-references-with-variable-regions)
     * [Adding sequence data](https://github.com/verheytb/vast/wiki/Importing-data#adding-sequence-data)
 * [Data processing](https://github.com/verheytb/vast/wiki/Data-processing)
     * [Aligning silent cassettes](https://github.com/verheytb/vast/wiki/Data-processing#aligning-silent-cassettes)
