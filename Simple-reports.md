@@ -22,13 +22,22 @@ B31|7299|SCID|3629|3332
 B31|5401|WT|3067|2863
 
 # `parentals`
-The `parentals` report identifies the fraction of each subset that is the parental (or reference) variant. The two columns that are reported are:
+The `parentals` report identifies the number of reads in each subset that are the parental (or reference) sequence. The two columns that are reported are:
 * Parental Reads: The number of reads in the subset that are parental.
 * Parental Reads (Templated Only): The number of reads in the subset that are parental, including those that differ from the reference by non-templated reads *only*. This is a way to filter out sequencing errors.
 
 # `distinct_variants`
+The `distinct_variants` report identifies the size of the set of variants (full-length sequences) in each subset. This number includes as a variant the reference sequence; so every sample will have at least 1 distinct variant. The two columns that are reported are:
+* Distinct Variants: The number of distinct variants.
+* Distinct Variants (Templated Only): The number of distinct variants, not including those that differ from other variants by non-templated reads *only*.
 
 # `unique_variants`
+The `unique_variants` report identifies the uniqueness of the variants in each subset. For each subset in the analysis it identifies the number of variants that are unique to that subset and shared with other subsets. The columns reported in this analysis are:
+
+* Variants in subset: The number of distinct variants (including the reference or parental sequence) in the subset
+* Variants in other subsets: the number of distinct variants in all of the other subsets
+* Unique variants: The number of distinct variants that are unique to the subset
+* Shared variants: the number of distinct variants in the subset that are not unique
 
 # `snp_frequency`
 
