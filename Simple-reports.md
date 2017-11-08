@@ -40,6 +40,20 @@ The `unique_variants` report identifies the uniqueness of the variants in each s
 * Shared variants: the number of distinct variants in the subset that are not unique
 
 # `snp_frequency`
+The `snp_frequency` report counts the number of changed bases divided by the number of bases sequenced. This is the total number of inserted, deleted, and substituted bases divided by the length of sequence to which they have been mapped. In this analysis the changed bases are counted per-base, and the SD and N values reflect this. For each subset, the following columns pairs of columns (one for the mean, one for the SD) are added to the report:
+* Number of Bases: The number of reads in the subset times the length of the reference. This can be used for calculating the standard error from the mean and standard deviation values in the other columns.
+* All SNPs (Mean and SD): Density of inserted, deleted, and substituted bases including both templated and non-templated ones.
+* Insertions (Mean and SD): Density of inserted bases including both templated and non-templated insertions.
+* Deletions (Mean and SD): Density of deleted bases including both templated and non-templated deletions.
+* Substitutions (Mean and SD): Density of substituted bases including both templated and non-templated substitutions.
+* All Templated (Mean and SD): Density of inserted, deleted, and substituted bases that are templated.
+* Templated Insertions (Mean and SD): Density of inserted bases that are templated.
+* Templated Deletions (Mean and SD): Density of deleted bases that are templated.
+* Templated Substitutions (Mean and SD): Density of substituted bases that are templated.
+* All Non-Templated (Mean and SD): Density of inserted, deleted, and substituted bases that are non-templated.
+* Non-Templated Insertions (Mean and SD): Density of inserted bases that are non-templated.
+* Non-Templated Deletions (Mean and SD): Density of deleted bases that are non-templated.
+* Non-Templated Substitutions (Mean and SD): Density of substituted bases that are non-templated.
 
 # `snp_frequency_vr_ir`
 
