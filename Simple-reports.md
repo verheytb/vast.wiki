@@ -65,4 +65,10 @@ The `snp_frequency_vr_ir` report gives the number of changed bases per base in t
 "IR Size", "VR Size", "IR SNPs (Mean)", "IR SNPs (SD)", "IR SNPs (N)",
                                            "VR SNPs (Mean)", "VR SNPs (SD)", "VR SNPs (N)"
 # `snp_frequency_annotated_vr`
-Similar to the `snp_frequency_vr_ir` report, this analysis allows the measurement of base change densities (also called SNP frequencies) in user-defined variable and invariable regions. These regions are defined using [`vast annotate_vr`].
+Similar to the `snp_frequency_vr_ir` report, this analysis allows the measurement of base change densities (also called SNP frequencies) in user-defined variable and invariable regions. These regions are defined using [`vast annotate_vr`](https://github.com/verheytb/vast/wiki/Importing-data#annotating-references-with-variable-regions). The columns reported in this analysis are:
+* IR Size: the combined length of all invariable regions.
+* VR Size: the combined length of all variable regions.
+* IR SNPs (Mean, N): The number of inserted, deleted, and substituted bases per base (mean, and number of bases) in the IRs.
+* VR SNPs (Mean, N): The number of inserted, deleted, and substituted bases per base (mean, and number of bases) in the VRs.
+* Templated IR SNPs (Mean, N): The number of inserted, deleted, and substituted bases per base (mean, and number of bases) in the IRs, including only templated SNPs.
+* Templated VR SNPs (Mean, N): The number of inserted, deleted, and substituted bases per base (mean, and number of bases) in the VRs. including only templated SNPs.
