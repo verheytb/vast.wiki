@@ -34,6 +34,39 @@ optional arguments:
                         A FASTA file with the cassette sequences.
 ```
 
+# Annotating references with variable regions
+Some analyses optionally refer to [annotated variable regions](https://github.com/verheytb/vast/wiki/Terminology-and-conventions#annotated-variable-regions). This is useful for comparing frequencies of SNPs inside and outside of canonical regions of an antigen.
+
+## Example
+For *Borrelia burgdorferi* B31, we set the following variable regions as canonical:
+450–495, 534–591, 612–633, 708–759, 783–819, 894–909. These were entered into VAST as follows:
+```
+vast annotate_vr B31 450 495 534 591 612 633 708 759 783 819 894 909
+```
+If the reference has an offset of 301 bp, these could also be entered relative to the reference sequence start, using `-r`:
+```
+vast annotate_vr -r B31 149 194 233 290 311 332 407 458 482 518 593 608
+```
+
+## Usage
+```
+usage: vast annotate_vr [-h] [-r] [-f] refid x [x ...]
+
+positional arguments:
+  refid           The name of a reference already in the database.
+  x               a list of start and stop coordinates (eg., for two regions:
+                  17 29 35 63). Each pair is [start, stop) in 0-based
+                  coordinates and is relative to the start of the gene (not
+                  the reference sequence).
+
+optional arguments:
+  -h, --help      show this help message and exit
+  -r, --relative  When specified, coordinates are relative to reference, not
+                  vlsE gene.
+  -f, --force     Overwrite variable region annotations already in the
+                  database.
+```
+
 # Adding sequence data
 
 ## Creating a sample ontology
