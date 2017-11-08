@@ -75,8 +75,30 @@ week=2|week=3|week=5|25|51|205|0|1|0|0
 The first three columns show what sets A, B, and C are; they correspond to weeks 2, 3, and 5. Column A is the number of variants unique to A; Columns with multiple letters are the number of variants that are shared between those sets but not with any others. Therefore, each row provides all of the numbers to draw a Venn diagram for the sets being compared.
 
 # `max_variants`
-The `max_variants` reports an estimated number of possible variants at both the nucleotide and protein level, based on the reference sequences and their associated cassettes. 
+The `max_variants` reports an estimated number of possible variants at both the nucleotide and protein level, based on the reference sequences and their associated cassettes.
+
+## Estimate of the number of possible DNA variants (TSV file)
+Based on all the DNA insertions and substitutions, this analysis multiplies the possible sequence variants at each position to estimate the number of full-length DNA variants that can be produced. Since deletions are too complicated to compute (they are mutually exclusive with SNPs at other positions), this number is greatly underestimated.
+
+The second part of this file contains an estimate of the number of variants that can be generated given 1, 2, 3, etc. switches of a given size. This computation gets very slow for greater than two switches, which is the default. To compute a larger number of switches, use `--custom limit_max_num_switches=X` to set to an arbitrary integer X.
+
+## Estimate of the number of possible protein variants (TSV file)
+Based on all DNA insertions and substitutions in the silent cassettes, this analysis takes all the possible amino acids or loop inserts that can be generated at each amino acid position and multiplies the number of variants at each position together. As with DNA variants, deletions are not included, and therefore the number is an underestimate.
 
 # `aa_positions`
+This report examines the frequency of amino acid variation observed at each position of the amino acid sequence as it is inferred by translating the reference DNA sequences.
+
+## Translation methods:
+Since translated reads can encounter problems where frameshift mutations arise at a low frequency, it is important to address frameshifts in translated data. For the purposes of this analysis, several methods were used in combination
+* in-frame filtering: only includes reads that are the same frame as the reference they are mapped to
+* native/corrected sequence: native sequences do not have any frameshift correction; however, they would still be filtered out by in-frame filtering. Corrected sequences remove any indels if they are not resolved back into frame within a distance of 20 bp.
+* templated/non-templated/all SNPs: in some antigenic variation systems, templated SNPs are in-frame, and therefore, using only templated SNPs can eliminate frameshifting errors. However, it is also useful to study non-templated mutations; therefore, both numbers are output. "All SNPs" refers to including both templated and non-templated SNPs in the protein translations, though they are subject to in-frame filtering.
+
+## Tabular amino acid position data (TSV file)
+in the `.tsv` file output, there are three tables included. The first is the frequency of variant amino acids at each position in the peptide, using 6 different combinations of translation methods. The second is the frequency of variant amino acids at each position in the peptide, as is found in the silent cassettes, using two methods of translation. The third is similar to the first, except instead of frequencies, the actual numbers of observed variant amino acids is reported.
+
+## Data2bfactor for PyMol output
+
+
 
 # `aa_op_frequency`
