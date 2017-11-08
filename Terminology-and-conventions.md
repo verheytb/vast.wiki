@@ -1,5 +1,5 @@
 ### Annotated variable regions
-
+These are a set of intervals along the reference sequence that correspond to canonically defined variable regions. These can be set using [`vast annotate_vr`](https://github.com/verheytb/vast/wiki/Importing-data#annotating-references-with-variable-regions).
 
 ### Left-justified alignments
 Smith-Waterman alignment of two sequences often results in multiple equivalently-scoring alignments. In VAST, alignments are represented as *mappings*, which is a list of insertions, deletions, and substitutions required to transform a reference sequencing to the read being mapped to it. Each sequence therefore has multiple mappings. Often, these mappings differ because of repetitive sequence, where a gap or insertion of a repeat can be located in multiple positions. Left-justification is the process of selecting the mapping that is left-justified: ie., the mapping with the most sequence density towards the left end of the read. In VAST, left-justification is achieved by selecting the mapping that has the the insertions closest to the beginning of the read, and the deletions closest to the end of the read.
