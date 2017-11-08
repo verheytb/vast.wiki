@@ -101,3 +101,20 @@ in the `.tsv` file output, there are three tables included. The first is the fre
 In order to display amino acid frequencies on a 3D structure of the antigen protein, these `data2b_***.txt` files are output, for both theoretical frequencies (the frequencies of amino acid variation in the cassettes) and observed frequencies. A separate file is also output for different methods of sequence translation. These files can be imported using the data2bfactor.py script available [here](http://pldserver1.biochem.queensu.ca/~rlc/work/pymol/) onto a PDB structure of the protein when it is opened in PyMol.
 
 # `aa_op_frequency`
+This analysis is to look at all the amino acid insertions, deletions, and substitutions and their frequency. This analysis outputs a single TSV file with a list of all of the possible SNPs, as well as their frequency in each of the data subsets.
+
+## Example
+Using the *Borrelia burgdorferi* B31 dataset, we can use the following command to compare the frequency of different amino-acid changes:
+```
+vast report aa_op_frequency --where mstrain==SCID,WT --groupby mstrain
+```
+The first few lines of the output is as follows:
+mstrain|||||SCID|WT
+Number of Reads|||||7299|5401
+Position|Reference|Op (ie. SNP)|Shorthand|Frequency in Cassettes		
+299|D|(197, 'I', 'KDN')|D299^KDN|0|0.001164543|0.000277726
+264|D|(162, 'S', 'N')|D264N|0.108849903|0.012849934|0.03724156
+187|V|(85, 'S', 'A')|V187A|0|0.000767228|0.000296241
+154|D|(52, 'D', 2)|D154d2|0.033333333|0.000301411|0.000296241
+240|D|(138, 'S', 'G')|D240G|0.695555556|0.037470886|0.031105351
+
