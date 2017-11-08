@@ -56,5 +56,13 @@ The `snp_frequency` report counts the number of changed bases divided by the num
 * Non-Templated Substitutions (Mean and SD): Density of substituted bases that are non-templated.
 
 # `snp_frequency_vr_ir`
+The `snp_frequency_vr_ir` report gives the number of changed bases per base in two regions of each read: the region outside of which no cassettes differ from the reference (invariable region, IR), and the region inside which the cassettes differ from the reference (variable region, VR). The columns analyzed in this analysis are:
+* IR Size: the combined length of the two invariable regions (one on each end).
+* VR Size: the length of the variable region.
+* IR SNPs (Mean, SD, N): The number of inserted, deleted, and substituted bases in the IR divided by the number of bases sequenced in the IR (mean). The SD is per base, and N is the number of bases.
+* VR SNPs (Mean, SD, N): The number of inserted, deleted, and substituted bases in the VR divided by the number of bases sequenced in the VR (mean). The SD is per base, and N is the number of bases.
 
+"IR Size", "VR Size", "IR SNPs (Mean)", "IR SNPs (SD)", "IR SNPs (N)",
+                                           "VR SNPs (Mean)", "VR SNPs (SD)", "VR SNPs (N)"
 # `snp_frequency_annotated_vr`
+Similar to the `snp_frequency_vr_ir` report, this analysis allows the measurement of base change densities (also called SNP frequencies) in user-defined variable and invariable regions. These regions are defined using [`vast annotate_vr`].
