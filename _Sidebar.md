@@ -25,7 +25,7 @@
     * [`snp_frequency_vr_ir`](https://github.com/verheytb/vast/wiki/Simple-reports#snp_frequency_vr_ir)
     * [`snp_frequency_annotated_vr`](https://github.com/verheytb/vast/wiki/Simple-reports#snp_frequency_annotated_vr)
 * [Complex Reports](https://github.com/verheytb/vast/wiki/Complex-reports)
-    * [`snp_positions`](https://github.com/verheytb/vast/wiki/Complex-reports#snp_positions)\
+    * [`snp_positions`](https://github.com/verheytb/vast/wiki/Complex-reports#snp_positions)
     * [`two_subset_comparison`](https://github.com/verheytb/vast/wiki/Complex-reports#two_subset_comparison)
     * [`variant_frequency`](https://github.com/verheytb/vast/wiki/Complex-reports#variant_frequency)
     * [`max_variants`](https://github.com/verheytb/vast/wiki/Complex-reports#max_variants)
