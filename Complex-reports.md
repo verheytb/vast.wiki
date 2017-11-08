@@ -110,6 +110,7 @@ vast report aa_op_frequency --where mstrain==SCID,WT --groupby mstrain
 ```
 The first few lines of the output is as follows:
 mstrain|||||SCID|WT
+---|---|---|---|---|---|---
 Number of Reads|||||7299|5401
 Position|Reference|Op (ie. SNP)|Shorthand|Frequency in Cassettes		
 299|D|(197, 'I', 'KDN')|D299^KDN|0|0.001164543|0.000277726
