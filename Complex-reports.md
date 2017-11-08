@@ -97,8 +97,7 @@ Since translated reads can encounter problems where frameshift mutations arise a
 ## Tabular amino acid position data (TSV file)
 in the `.tsv` file output, there are three tables included. The first is the frequency of variant amino acids at each position in the peptide, using 6 different combinations of translation methods. The second is the frequency of variant amino acids at each position in the peptide, as is found in the silent cassettes, using two methods of translation. The third is similar to the first, except instead of frequencies, the actual numbers of observed variant amino acids is reported.
 
-## Data2bfactor for PyMol output
-
-
+## Data2bfactor for PyMol output (*.txt)
+In order to display amino acid frequencies on a 3D structure of the antigen protein, these `data2b_***.txt` files are output, for both theoretical frequencies (the frequencies of amino acid variation in the cassettes) and observed frequencies. A separate file is also output for different methods of sequence translation. These files can be imported using the data2bfactor.py script available [here](http://pldserver1.biochem.queensu.ca/~rlc/work/pymol/) onto a PDB structure of the protein when it is opened in PyMol.
 
 # `aa_op_frequency`
