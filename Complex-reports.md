@@ -14,9 +14,13 @@ Additionally, several statistics are reported giving information on the similari
 * The [Cosine Similarity](https://en.wikipedia.org/wiki/Cosine_similarity)
 
 ## Graphical Data (PDF file)
-### Page 1:
+### Page 1: Plot of SNP frequency by position in reads and in silent cassettes.
+Two plots are given comparing the distribution of the number of inserted, deleted, and substituted bases per base of the amplicon sequence.
+### Page 2: Plot of Templated SNP frequency by position, compared to the silent cassettes.
+Two plots are given comparing the distribution of inserted, deleted, and substituted bases per base of the amplicon sequence, for templated SNPs in the read data (top, grean), as compared to in the silent cassettes (bottom, red). Annotated VRs are shown at the bottom of the plot along the X-axis in grey.
 
 # `snp_positions_cassettes`
+
 
 # `a_vs_b`
 
