@@ -57,9 +57,22 @@ This analysis shows a heatmap of the fraction of variants that are shared (the i
 This analysis shows a heatmap of the fraction of variants that are not shared (the symmetric difference divided by the union) between all combinations of the data subsets.
 
 ## Venn diagrams and higher level set comparison (TSV files)
-VAST can output set comparisons in the form of Venn diagrams with arbitrary dimensionality. By default, VAST only computes up to 4-way Venns, but this can be increased using the `--custom max_venn=X` (where X is the maximum number of sets to compare).
+VAST can output set comparisons in the form of Venn diagrams with arbitrary dimensionality. By default, VAST only computes up to 4-way Venns, but this can be increased using the `--custom max_venn=X` (where X is the maximum number of sets to compare). VAST will compute all the 1-Venns, 2-Venns, 3-Venns, etc. that are possible given the number of subsets that are defined using the `groupby` and `where` arguments, so caution must be taken not to compute too many within a reasonable amount of time.
 
-VAST outputs files ending in `.vennX-shared.tsv` where X is the number of sets being compared.
+VAST outputs files ending in `.vennX-shared.tsv` where X is the number of sets being compared. Each file has one row per Venn diagram.
+
+### Example
+We used the following command from the *Borrelia burgdorferi* B31 dataset to examine the overlap of variants from week 2 through 5 in a single mouse.
+```
+vast report variant_frequency --groupby week --where week==2,3,5 mstrain==WT mouse==1 bclone==GCB2959
+```
+Three `.vennX-shared.tsv` files are generated. The `B31.venn3-shared.tsv` has the 3-Venn diagram data as follows:
+
+Set A|Set B|Set C|A|B|C|A, B|A, C|B, C|A, B, C
+---|---|---|---|---|---|---|---|---|---
+week=2|week=3|week=5|25|51|205|0|1|0|0
+
+The first three columns show what sets A, B, and C are; they correspond to weeks 2, 3, and 5. Column A is the number of variants unique to A; Columns with multiple letters are the number of variants that are shared between those sets but not with any others. Therefore, each row provides all of the numbers to draw a Venn diagram for the sets being compared.
 
 # `max_variants`
 The `max_variants` reports an estimated number of possible variants at both the nucleotide and protein level, based on the reference sequences and their associated cassettes. 
