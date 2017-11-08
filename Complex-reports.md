@@ -109,6 +109,7 @@ Using the *Borrelia burgdorferi* B31 dataset, we can use the following command t
 vast report aa_op_frequency --where mstrain==SCID,WT --groupby mstrain
 ```
 The first few lines of the output is as follows:
+
 mstrain|||||SCID|WT
 ---|---|---|---|---|---|---
 Number of Reads|||||7299|5401
