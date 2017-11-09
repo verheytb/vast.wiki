@@ -8,10 +8,6 @@ The TSV data table contains four histograms, with frequencies over the position 
 * Templated SNP frequency
 * Frequency of SNPs in silent cassettes
 
-Additionally, several statistics are reported giving information on the similarity of non-templated and templated distributions:
-* The [Kolmogorov-Smirnov Test](https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test)
-* The [Cosine Similarity](https://en.wikipedia.org/wiki/Cosine_similarity)
-
 ## Graphical Data (PDF file)
 ### Page 1: Plot of SNP frequency by position in reads and in silent cassettes.
 Two plots are given comparing the distribution of the number of inserted, deleted, and substituted bases per base of the amplicon sequence.
