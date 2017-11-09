@@ -6,7 +6,6 @@ For each data subset, a TSV data table and PDF file is produced.
 The TSV data table contains four histograms, with frequencies over the position of each nucleotide in the reference (0-based coordinates). The four histograms are:
 * SNP frequency from reads
 * Templated SNP frequency
-* Nontemplated SNP frequency
 * Frequency of SNPs in silent cassettes
 
 Additionally, several statistics are reported giving information on the similarity of non-templated and templated distributions:
