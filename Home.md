@@ -1,1 +1,1 @@
-Welcome! This is the documentation for VAST 4.0. See the navigation bar to find what you are looking for.
+Welcome! This is the documentation for VAST 5.0. See the navigation bar to find what you are looking for.
