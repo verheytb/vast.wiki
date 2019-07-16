@@ -10,7 +10,6 @@
 * [Data processing](https://github.com/verheytb/vast/wiki/Data-processing)
     * [Aligning silent cassettes](https://github.com/verheytb/vast/wiki/Data-processing#aligning-silent-cassettes)
     * [Mapping sequences](https://github.com/verheytb/vast/wiki/Data-processing#mapping-sequences)
-    * [Mapping translated sequences](https://github.com/verheytb/vast/wiki/Data-processing#mapping-translated-sequences)
 * [Viewing and exporting data](https://github.com/verheytb/vast/wiki/Viewing-and-exporting-data)
     * [Viewing database summaries](https://github.com/verheytb/vast/wiki/Viewing-and-exporting-data#viewing-database-summaries)
     * [Exporting references](https://github.com/verheytb/vast/wiki/Viewing-and-exporting-data#exporting-references)
