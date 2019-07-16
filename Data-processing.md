@@ -55,18 +55,3 @@ optional arguments:
   -f, --force           Remap already mapped reads.
   -c CPUS, --cpus CPUS  Specify the number of CPUs to use for processing.
 ```
-
-# Mapping translated sequences
-In addition to mapping the DNA sequences, translated reads can also be mapped to the translated reference sequence for analysis of variation at the protein level. This is required prior to the output of some reports.
-## Example
-```bash
-vast map_proteins
-```
-
-## Usage
-```
-usage: vast map_proteins [-h]
-
-optional arguments:
-  -h, --help  show this help message and exit
-```
